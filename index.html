@@ -1384,7 +1384,7 @@ function fmtDate(d){try{return new Date(d+"T12:00:00").toLocaleDateString(undefi
 V.grader=()=>{
   const D=S.pub.trades;if(!D||!D.trades.length)return[el("div",{class:"head"},el("h2",{},"Trade grader")),el("div",{class:"empty"},"No trades yet. Oscar is waiting with his red pen.")];
   const f=S.gradeFilter||"all";
-  const list=D.trades.filter(t=>f==="all"||t.sides.some(x=>x.mgr===f)).sort((a,b)=>(b.historic?1:0)-(a.historic?1:0));
+  const list=D.trades.filter(t=>f==="all"||t.sides.some(x=>x.mgr===f)).sort((a,b)=>(b.ts||0)-(a.ts||0));
   const tally={};for(const t of D.trades)for(const x of t.sides){const r=tally[x.mgr]||(tally[x.mgr]={n:0,g:0});r.n++;r.g+=GPA[x.grade]??2}
   const board=Object.entries(tally).map(([k,v])=>({k,n:v.n,gpa:v.g/v.n})).sort((a,b)=>b.gpa-a.gpa||b.n-a.n);
   const mgrs=[...new Set(D.trades.flatMap(t=>t.sides.map(x=>x.mgr)))].sort((a,b)=>(tally[b].n-tally[a].n));
