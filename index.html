@@ -885,9 +885,9 @@ V.home=()=>{
   const pd=edFor("pred",L.season,cw),P=L.settings.playoffTeams;
   return [
     ...breakingRoll(),
+    playoffRace(),
     newsBox(),
     inviteCard(),
-    playoffRace(),
     el("div",{class:"head"},el("div",{},S.pub.odds&&S.pub.odds.week===cw&&S.pub.odds.lines?el("span",{class:"label"},"Villains Sportsbook"):null,el("h2",{},"Week "+cw+" matchups")),(()=>{const bx=S.pub["box-"+L.season+"-"+cw];return bx&&bx.live&&!bx.final?el("button",{class:"live-lab linkbtn",onclick:()=>openBox(L.season,cw,null)},el("i",{"aria-hidden":"true"}),"Live scores ›"):el("span",{class:"label"},S.pub.odds&&S.pub.odds.week===cw?(linesClosed()?"Lines closed at Sunday kickoff":"Lines update every morning"):"Seed · record")})()),
     el("div",{class:"vrec-switch"},el("div",{class:"seg",role:"group","aria-label":"Show"},
       el("button",{type:"button","aria-pressed":String(S.homeView!=="record"),onclick:()=>{S.homeView="games";render()}},"Matchups"),
