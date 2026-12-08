@@ -823,6 +823,61 @@ function oscarHead(title,sub){return el("div",{class:"oscar"},el("div",{class:"s
 function weekChips(weeks,cur,set){if(weeks.length<2)return null;return el("div",{class:"chips",role:"group","aria-label":"Week"},weeks.map(w=>el("button",{"aria-pressed":String(w===cur),onclick:()=>{set(w);render()}},"Week "+w)))}
 function paras(text){return (text||"").split(/\n\s*\n/).filter(Boolean).map(p=>el("p",{},p.trim()))}
 
+/* ---------- playoff race (home page) ---------- */
+function prCss(){if(document.getElementById("pr-css"))return;const s=document.createElement("style");s.id="pr-css";s.textContent=`
+.pr{display:grid;gap:12px}
+.pr-lede{background:var(--card);border-radius:12px;padding:12px 14px;border-left:4px solid var(--gold);display:grid;gap:4px}
+.pr-lede b{font-size:16px;line-height:1.3}.pr-lede p{margin:0;font-size:14px;color:var(--muted)}
+.pr-grid{background:var(--card);border-radius:12px;overflow:hidden}
+.pr-row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:8px 12px;border-top:1px solid var(--line)}
+.pr-row:first-child{border-top:0}.pr-row.cut{border-bottom:2px dashed var(--gold)}
+.pr-row .n{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.pr-row .t b{display:block;font-weight:700}.pr-row .t span{font-size:12px;color:var(--muted)}
+.pr-pill{font:700 11.5px/1 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;padding:6px 8px;border-radius:999px;white-space:nowrap}
+.pr-pill.bye{background:var(--gold);color:#0b1f4b}.pr-pill.in{background:var(--powder);color:#fff}
+.pr-pill.alive{background:var(--soft);color:var(--ink);border:1px solid var(--line)}.pr-pill.out{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.pr-cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pr-card{background:var(--card);border-radius:12px;padding:12px 14px;display:grid;gap:6px;border-top:3px solid var(--powder)}
+.pr-card.lead{border-top-color:var(--gold)}
+.pr-card .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pr-card .top b{font-size:16px}.pr-card .top span{font-size:12px;color:var(--muted)}
+.pr-card .pct{font:800 22px/1 var(--f-ui);font-variant-numeric:tabular-nums}
+.pr-card ol{margin:0;padding-left:18px;display:grid;gap:3px;font-size:13.5px}
+.pr-pf{background:var(--card);border-radius:12px;padding:10px 14px;display:grid;gap:6px;font-size:13.5px}
+.pr-pf .r{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.pr-games{display:grid;gap:8px}
+.pr-g{background:var(--card);border-radius:12px;padding:10px 14px;display:grid;gap:3px}
+.pr-g .m{font-weight:700}.pr-g .tag{font:700 11px/1 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--amber)}
+.pr-g p{margin:0;font-size:13.5px;color:var(--muted)}
+`;document.head.appendChild(s)}
+function playoffRace(){
+  const L=S.league,R=S.pub&&S.pub.playoffrace;
+  if(!R||R.season!==L.season||R.week!==L.currentWeek||L.currentWeek>=L.settings.playoffStart)return null;
+  prCss();
+  const nm=r=>{try{const v=owner(r);if(v)return v}catch(e){}const t=L.teams.find(x=>x.rid===r);return t?t.mgr:"Team "+r};
+  const tm=r=>L.teams.find(x=>x.rid===r)||{w:0,l:0,pf:0,name:""};
+  const pct=p=>p>=0.995?">99%":p<0.005?"<1%":Math.round(p*100)+"%";
+  const st=standings(),P=L.settings.playoffTeams,stat={};(R.status||[]).forEach(x=>stat[x.rid]=x);
+  const pill=x=>{if(!x)return null;const lab=x.s==="bye"?"Bye":x.s==="in"?"Clinched":x.s==="out"?"Out":pct(x.p||0);return el("span",{class:"pr-pill "+x.s},lab)};
+  return el("div",{class:"pr",id:"playoff-race"},
+    el("div",{class:"head"},el("div",{},el("span",{class:"label"},"Week "+R.week+" decides it"),el("h2",{},R.title||"Playoff race")),el("span",{class:"label"},(P)+" make it · ties go to points for")),
+    el("div",{class:"pr-lede"},el("b",{},R.headline),R.intro?el("p",{},R.intro):null),
+    el("div",{class:"pr-grid"},st.map((t,i)=>{const x=stat[t.rid];return el("div",{class:"pr-row"+(i===P-1?" cut":"")},el("span",{class:"n"},i+1),
+      el("div",{class:"t"},el("b",{},nm(t.rid)),el("span",{},rec(t)+(x&&x.tag?" · "+x.tag:""))),pill(x))})),
+    R.paths&&R.paths.length?el("div",{class:"head",style:"margin-top:4px"},el("h2",{},"How they get in"),el("span",{class:"label"},R.seatLabel||"One seat left")):null,
+    R.paths&&R.paths.length?el("div",{class:"pr-cards"},R.paths.map((x,i)=>el("div",{class:"pr-card"+(i===0?" lead":"")},
+      el("div",{class:"top"},el("div",{},el("b",{},nm(x.rid)),el("span",{}," "+rec(tm(x.rid)))),el("span",{class:"pct"},pct(x.p))),
+      x.sub?el("span",{class:"muted",style:"font-size:12.5px"},x.sub):null,
+      el("ol",{},(x.need||[]).map(n=>el("li",{},n)))))):null,
+    R.pf&&R.pf.length?el("div",{class:"pr-pf"},el("b",{},"The points race (if it ends in a 6-8 tie)"),
+      R.pf.map(r=>el("div",{class:"r"},el("span",{},nm(r)),el("b",{},tm(r).pf.toFixed(2)))),
+      R.pfNote?el("span",{class:"muted",style:"font-size:12.5px"},R.pfNote):null):null,
+    R.games&&R.games.length?el("div",{class:"head",style:"margin-top:4px"},el("h2",{},"Week "+R.week+" games that matter")):null,
+    R.games&&R.games.length?el("div",{class:"pr-games"},R.games.map(g=>el("div",{class:"pr-g"},g.tag?el("span",{class:"tag"},g.tag):null,
+      el("span",{class:"m"},nm(g.a)+" vs "+nm(g.b)),el("p",{},g.why)))):null,
+    R.foot?el("p",{class:"muted",style:"margin:0;font-size:12.5px"},R.foot):null)
+}
+
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{
@@ -832,6 +887,7 @@ V.home=()=>{
     ...breakingRoll(),
     newsBox(),
     inviteCard(),
+    playoffRace(),
     el("div",{class:"head"},el("div",{},S.pub.odds&&S.pub.odds.week===cw&&S.pub.odds.lines?el("span",{class:"label"},"Villains Sportsbook"):null,el("h2",{},"Week "+cw+" matchups")),(()=>{const bx=S.pub["box-"+L.season+"-"+cw];return bx&&bx.live&&!bx.final?el("button",{class:"live-lab linkbtn",onclick:()=>openBox(L.season,cw,null)},el("i",{"aria-hidden":"true"}),"Live scores ›"):el("span",{class:"label"},S.pub.odds&&S.pub.odds.week===cw?(linesClosed()?"Lines closed at Sunday kickoff":"Lines update every morning"):"Seed · record")})()),
     el("div",{class:"vrec-switch"},el("div",{class:"seg",role:"group","aria-label":"Show"},
       el("button",{type:"button","aria-pressed":String(S.homeView!=="record"),onclick:()=>{S.homeView="games";render()}},"Matchups"),
@@ -923,7 +979,8 @@ function futures(){const O=S.pub.odds;if(!O||O.season!==S.league.season||!O.cham
     el("p",{class:"muted",style:"margin:0;font-size:12.5px"},"Odds are made up for fun from 20,000 simulated seasons. No real money changes hands. Probably.")]}
 V.bracket=()=>{
   const st=standings(),seed=i=>st[i-1],ps=S.league.settings.playoffStart,O=S.pub.odds;
-  const chance=t=>O&&O.playoffs&&O.playoffs[t.rid]!=null?Math.round(O.playoffs[t.rid]*100):null;
+  const PR=S.pub.playoffrace,prs=PR&&PR.season===S.league.season&&PR.after===S.league.lastScoredWeek?Object.fromEntries((PR.status||[]).map(x=>[x.rid,x])):null;
+  const chance=t=>{const x=prs&&prs[t.rid];if(x)return x.s==="out"?0:x.s==="alive"?Math.round((x.p||0)*100):100;return O&&O.playoffs&&O.playoffs[t.rid]!=null?Math.round(O.playoffs[t.rid]*100):null};
   const slot=(n,extra)=>{const t=seed(n);const c=chance(t);
     return el("div",{class:"bslot"},el("span",{class:"bseed"},n),el("div",{class:"bteam"},el("b",{},owner(t.rid)),el("span",{},t.name.trim()+" · "+rec(t))),c!=null?el("span",{class:"bpct num",title:"Chance to make the playoffs"},c+"%"):null,extra||null)};
   const tbd=txt=>el("div",{class:"bslot tbd"},el("span",{class:"bseed"},"?"),el("div",{class:"bteam"},el("b",{},txt)));
