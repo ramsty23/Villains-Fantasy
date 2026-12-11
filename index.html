@@ -1118,7 +1118,7 @@ function newsBox(){
 setInterval(()=>{if(S.tab!=="home"||S.newsPause||S.newsHover||document.hidden)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;S.newsI=(S.newsI||0)+1;const b=document.querySelector(".newsbox");if(b){const nb=newsBox();if(nb)b.replaceWith(nb)}},6500);
 
 function predGame(g,week,draft){
-  return el("article",{class:"pred-card"+(g.gotw?" gotw":"")},g.gotw?el("div",{class:"gotw-ribbon"},"★ Game of the Week ★"):null,
+  return el("article",{class:"pred-card"+(g.gotw||g.hunt?" gotw":"")},g.gotw?el("div",{class:"gotw-ribbon"},"★ Game of the Week ★"):g.hunt?el("div",{class:"gotw-ribbon"},"🏆 Playoff Hunt 🏆"):null,
     el("span",{class:"label"},"Week "+week+" predictions"),
     el("div",{class:"pred-theme"},g.theme),
     el("h3",{class:"pred-title"},g.title),
