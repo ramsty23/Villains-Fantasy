@@ -671,6 +671,66 @@ footer{font-size:12px;color:var(--muted);padding-block:6px 30px}
 .ist.Out{background:#c2414b;color:#fff}.ist.Doubtful{background:#e06a2c;color:#fff}.ist.Questionable{background:var(--gold);color:var(--onacc)}.ist.IR{background:#33415e;color:#fff}
 .pr-jump{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pr-jump::-webkit-scrollbar{display:none}.pr-jump button{flex:0 0 auto}
 .pr-staff{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;display:grid;gap:4px}.pr-staff .label{color:var(--gold)}.pr-staff p{margin:0;color:#c8d6ee;font-size:14px}
+/* playoffs: the battle for the throne */
+html:root.throne{--navy:#2b0a10;--royal:#6e0f1c;--powder:#a3162a;--gold:#d9a521;--amber:#b07d0c;--bg:#f4ece0;--card:#fffdf8;--ink:#1d0b0b;--muted:#6f5a55;--line:#e3d2bd;--soft:#f8f1e6;--head:#1a0609;--head-ink:#fff6e6;--head-mut:#e3c39a;--strip:#55091a;--badge:#55091a;--win:#8b1020;--onacc:#1a0609}
+@media (prefers-color-scheme: dark){html:root.throne:not([data-theme="light"]){--navy:#14050a;--bg:#110507;--card:#22100f;--ink:#f6ecdf;--muted:#c6a99a;--line:#3f1f1d;--soft:#190a0b;--head:#0c0304;--strip:#3a0712;--badge:#d9a521;--win:#e3b73a;--powder:#e0505f}}
+html:root.throne[data-theme="dark"]{--navy:#14050a;--bg:#110507;--card:#22100f;--ink:#f6ecdf;--muted:#c6a99a;--line:#3f1f1d;--soft:#190a0b;--head:#0c0304;--strip:#3a0712;--badge:#d9a521;--win:#e3b73a;--powder:#e0505f}
+html:root.throne body{background:var(--bg)}
+.throne header.mast{background:radial-gradient(ellipse at 50% -30%,#5c0f1d 0,#1a0609 70%)}
+.throne .mast h1::before{content:"\265B";display:block;color:var(--gold);font-size:.55em;line-height:1;margin-bottom:4px;text-shadow:0 0 18px rgba(217,165,33,.55)}
+.throne .stripe{height:8px;background:linear-gradient(90deg,#7a5a0a,#d9a521,#fff1b8,#d9a521,#7a5a0a);background-size:200% 100%;animation:thrshine 4s linear infinite}
+@keyframes thrshine{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.throne .stripe{animation:none}}
+.throne .rv-banner{background:linear-gradient(90deg,#1a0609,#55091a 50%,#1a0609);color:#fff1d0}
+.throne .rv-banner span{color:var(--gold)}
+.throne nav.tabs button{color:#f1d9c6}
+.thr{display:grid;gap:12px}
+.thr-h{display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap}
+.thr-h h2{margin:0;font:900 24px/1.05 var(--f-disp);text-transform:uppercase;letter-spacing:.02em}
+.thr-h .label{color:var(--muted)}
+.thr-live{display:inline-flex;align-items:center;gap:6px;font:800 11px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:#c2414b}
+.thr-live i{width:8px;height:8px;border-radius:50%;background:#c2414b}
+@media (prefers-reduced-motion:no-preference){.thr-live i{animation:tkblink 1.4s ease-in-out infinite}}
+.thr-bracket .bmatch{border-left-color:var(--gold)}
+.thr-bracket .bmatch.is-live{box-shadow:inset 0 0 0 1.5px rgba(194,65,75,.6)}
+.thr-bracket .bhead{background:var(--navy)}
+.thr-bracket .bslot{grid-template-columns:24px minmax(0,1fr) auto}
+.thr-bracket .bslot.won{background:var(--gold);color:var(--onacc)}.thr-bracket .bslot.won .bteam span{color:var(--onacc);opacity:.8}
+.thr-bracket .bslot.fell{opacity:.5}.thr-bracket .bslot.fell b{text-decoration:line-through}
+.thr-pts{font:800 15px/1 var(--f-ui);font-variant-numeric:tabular-nums}
+.thr-st{font:800 10px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:2px 4px;display:flex;justify-content:space-between;gap:6px}
+.thr-st .lv{color:#c2414b}
+.thr-houses{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.house{display:inline-flex;align-items:center;gap:4px;font:800 10px/1 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;padding:3px 6px 3px 4px;border-radius:4px;background:var(--hc,#55091a);color:#fff}
+.house::before{content:"";width:8px;height:10px;background:#fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);opacity:.9}
+.bteam .house{color:#fff;display:inline-flex;font-size:10px}.house.fallen,.bteam .house.fallen{background:var(--line);color:var(--muted)}.house.fallen::before{background:var(--muted)}
+.thr-champ{background:linear-gradient(160deg,#f5d36b,#d9a521 55%,#a87908);color:#1a0609;border-radius:12px;padding:16px;display:grid;justify-items:center;gap:4px;text-align:center}
+.thr-champ .crown{font-size:30px;line-height:1}
+.thr-champ b{font:900 16px/1.15 var(--f-disp);text-transform:uppercase}
+.thr-champ span{font-size:12px;font-weight:700}
+.thr-note{margin:0;font-size:12.5px;color:var(--muted)}
+.council{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:12px;border-top:4px solid var(--gold)}
+.council-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.council-h b{font:900 19px/1.15 var(--f-disp);text-transform:uppercase}
+.council p{margin:0;font-size:14px}
+.c-list{display:grid;gap:8px}
+.c-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:10px;background:var(--soft)}
+.c-sig{width:34px;height:40px;background:var(--hc,#55091a);clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);display:grid;place-items:center;color:#fff;font:900 15px/1 var(--f-disp);padding-bottom:6px;box-sizing:border-box}
+.c-who{min-width:0;display:grid;gap:1px}.c-who b{font-size:15px}.c-who span{font-size:12px;color:var(--muted);font-style:italic}
+.c-pick{text-align:right;font:800 12px/1.2 var(--f-ui);letter-spacing:.04em;text-transform:uppercase}
+.c-pick small{display:block;font-weight:700;color:var(--muted);letter-spacing:.06em;font-size:10px}
+.c-pick.none{color:var(--muted)}.c-pick.fallen{color:var(--muted);text-decoration:line-through}
+.c-vote{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}
+.c-opts{display:flex;flex-wrap:wrap;gap:6px}
+.c-opts button{font:700 13px/1.1 var(--f-ui);padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.c-opts button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--onacc)}
+.c-opts button:disabled{cursor:default;opacity:.7}
+.thr-tapes{display:grid;gap:10px}
+.thr .tot{border-top-color:var(--gold)}
+.tot-stake{font:800 11px/1.3 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--powder)}
+.tot-row-h{font:800 13px/1.2 var(--f-ui)}
+.thr-bye{background:var(--card);border-radius:14px;padding:12px 14px;display:grid;gap:4px;border-left:4px solid var(--gold)}
+.thr-bye b{font:900 16px/1.15 var(--f-disp)}.thr-bye p{margin:0;font-size:14px}
 /* rivalry week */
 html:root.rivalry{--head:#1c0606;--strip:#7d0d0d;--gold:#ff7a1a;--amber:#ff3b1f;--badge:#7d0d0d;--win:#c4161c;--head-mut:#f3b9a2;--powder:#ff3b1f;--onacc:#1c0606}
 html:root.rivalry body{background:var(--bg)}
@@ -878,6 +938,87 @@ function playoffRace(){
     R.foot?el("p",{class:"muted",style:"margin:0;font-size:12.5px"},R.foot):null)
 }
 
+/* ---------- playoffs: the battle for the throne ---------- */
+function PO(){const p=S.pub&&S.pub.playoffs;if(!p||!p.from||!p.until)return null;const t=Date.now();return t>=Date.parse(p.from+"T05:00:00Z")&&t<Date.parse(p.until+"T05:00:00Z")+864e5?p:null}
+S.thb=S.thb||{data:null,at:0,busy:false,err:false};
+async function loadBracket(force){const T=S.thb;if(T.busy||(!force&&T.data&&Date.now()-T.at<55e3))return;T.busy=true;
+  try{const r=await fetch("/api/bracket?t="+Math.floor(Date.now()/3e4),{cache:"no-store"});if(!r.ok)throw 0;T.data=await r.json();T.err=false}catch(e){T.err=true}
+  finally{T.at=Date.now();T.busy=false;if(S.tab==="home"||S.tab==="standings")render()}}
+setInterval(()=>{if(!PO()||document.hidden)return;if(S.tab==="home"||S.tab==="standings")loadBracket()},60e3);
+function councilMembers(){const p=PO();return p&&p.council?p.council.members||[]:[]}
+function councilLocked(){const p=PO();return !p||!p.council||Date.now()>=Date.parse(p.council.lock)}
+function pledges(){const p=PO(),out={};if(!p)return out;const k=String(p.season),mem={};councilMembers().forEach(m=>mem[m.rid]=m);
+  for(const d of S.votes||[]){const r=acctRid(d.id);if(r==null||!mem[r])continue;const v=d.council&&d.council[k];if(v!=null)out[r]=+v}return out}
+function housesFor(rid){const pl=pledges();return councilMembers().filter(m=>pl[m.rid]===rid)}
+function thrFallen(rid){const B=S.thb.data;if(!B)return false;return (B.bracket||[]).some(m=>m.l===rid&&(m.t1===rid||m.t2===rid)&&!m.p)||(B.bracket||[]).some(m=>m.p===1&&m.l===rid)}
+function houseChip(m,fallen){return el("span",{class:"house"+(fallen?" fallen":""),style:"--hc:"+(m.color||"#55091a"),title:m.house+" ("+owner(m.rid)+")"},m.house)}
+function thrPath(B){const ms=B.bracket||[],fin=ms.find(m=>m.p===1&&m.r===B.rounds);const feed=new Set([fin&&fin.t1_from&&fin.t1_from.w,fin&&fin.t2_from&&fin.t2_from.w].filter(Boolean));
+  const rounds=[];for(let r=1;r<=B.rounds;r++){let xs=ms.filter(m=>m.r===r);if(r===B.rounds)xs=fin?[fin]:[];else if(r===B.rounds-1&&feed.size)xs=xs.filter(m=>feed.has(m.m));else if(r>1)xs=xs.filter(m=>!m.p);rounds.push(xs.sort((a,b)=>a.m-b.m))}
+  const r1=new Set(rounds[0].flatMap(m=>[m.t1,m.t2]));const bye=(rounds[1]||[]).flatMap(m=>[!m.t1_from&&m.t1,!m.t2_from&&m.t2]).filter(x=>x&&!r1.has(x)).filter(x=>!(rounds[0]||[]).some(m=>m.w===x));
+  return{rounds,bye,fin}}
+function thrStatus(B,m){const wk=B.start+m.r-1,pts=B.weeks&&B.weeks[wk];if(m.w)return{st:"final",pts};if(pts&&((pts[m.t1]||0)>0||(pts[m.t2]||0)>0))return{st:"live",pts};return{st:wk<=B.leg?"soon":"later",pts}}
+function thrSlot(B,rid,m,s,tbd){if(!rid)return el("div",{class:"bslot tbd"},el("span",{class:"bseed"},"?"),el("div",{class:"bteam"},el("b",{},tbd||"To be decided")));
+  const sd=B.seeds[rid]||{},won=m&&m.w===rid,lost=m&&m.l===rid,hs=housesFor(rid);
+  const p=s&&s.pts&&(s.st==="live"||s.st==="final")?s.pts[rid]:null;
+  return el("div",{class:"bslot"+(won?" won":"")+(lost?" fell":"")},el("span",{class:"bseed"},sd.seed||"–"),
+    el("div",{class:"bteam"},el("b",{},owner(rid)),el("span",{},tname(rid)+" · "+(sd.w!=null?sd.w+"-"+sd.l:"")),hs.length?el("div",{class:"thr-houses"},hs.map(h=>houseChip(h,thrFallen(rid)))):null),
+    p!=null?el("span",{class:"thr-pts"},f2(p)):null)}
+function thrBracket(){
+  const B=S.thb.data;if(!B){loadBracket();return el("div",{class:"empty"},S.thb.err?"The live bracket couldn’t reach Sleeper. Pull down to refresh in a minute.":"Loading the live bracket…")}
+  const {rounds,bye,fin}=thrPath(B),names=["Round 1","Semifinals","Championship"];
+  const match=(m,i,r)=>{const s=thrStatus(B,m);const lab=r===rounds.length-1?"For the throne":(r===0?"Game "+(i+1):"Semifinal "+(i+1));
+    const tA=r===0?null:r===rounds.length-1?"Semifinal winner":"Round 1 winner",tB=r===1&&!m.t2_from?"Lowest seed left":tA;
+    return el("div",{class:"bmatch"+(s.st==="live"?" is-live":"")},el("div",{class:"thr-st"},el("span",{},lab),el("span",{class:s.st==="live"?"lv":""},s.st==="final"?"Final":s.st==="live"?"● Live":"Week "+(B.start+m.r-1))),
+      thrSlot(B,m.t1,m,s,tA),thrSlot(B,m.t2,m,s,tB))};
+  const cols=rounds.map((ms,r)=>el("div",{class:"bcol"},el("div",{class:"bhead"},el("b",{},names[r]||("Round "+(r+1))),el("span",{},"Week "+(B.start+r))),
+    el("div",{class:"bstack"},r===0&&bye.length?bye.map(rid=>el("div",{class:"bmatch"},el("div",{class:"thr-st"},el("span",{},"First-round bye")),thrSlot(B,rid,null,null))):null,ms.map((m,i)=>match(m,i,r)))));
+  const champ=fin&&fin.w;
+  cols.push(el("div",{class:"bcol"},el("div",{class:"bhead"},el("b",{},"The throne"),el("span",{},B.season)),el("div",{class:"bstack"},
+    el("div",{class:"thr-champ"},el("span",{class:"crown","aria-hidden":"true"},"♛"),champ?[el("b",{},owner(champ)),el("span",{},"Champion · "+tname(champ))]:[el("b",{},"Vacant"),el("span",{},"Shmoody holds the crown until Week "+(B.start+B.rounds-1)+" ends")]))));
+  return el("div",{class:"bwrap"},el("div",{class:"bracket thr-bracket"},cols))}
+function councilCard(){
+  const p=PO();if(!p||!p.council)return null;const C=p.council,pl=pledges(),lock=councilLocked(),me=acctRid(S.uid),mine=C.members.find(m=>m.rid===me);
+  const lockTxt=new Date(C.lock).toLocaleString(undefined,{weekday:"long",hour:"numeric",minute:"2-digit"});
+  return el("article",{class:"council",id:"council"},
+    el("div",{class:"council-h"},el("b",{},C.title||"The Council"),el("span",{class:"label"},lock?"Pledges locked":"Pledges lock "+lockTxt)),
+    C.intro?el("p",{},C.intro):null,
+    el("div",{class:"c-list"},C.members.map(m=>{const v=pl[m.rid];const f=v!=null&&thrFallen(v);
+      return el("div",{class:"c-row"},el("span",{class:"c-sig",style:"--hc:"+(m.color||"#55091a"),"aria-hidden":"true"},(m.house||"H").replace(/^House\s+/,"")[0]),
+        el("div",{class:"c-who"},el("b",{},m.house),el("span",{},owner(m.rid)+" · “"+m.words+"”")),
+        el("div",{class:"c-pick"+(v==null?" none":f?" fallen":"")},v==null?(lock?"No pledge":"Undecided"):[el("small",{},f?"House has fallen":"Pledged to"),owner(v)]))})),
+    mine&&!lock?el("div",{class:"c-vote"},el("span",{class:"label"},"Pledge "+mine.house),
+      el("div",{class:"c-opts",role:"group","aria-label":"Pledge your house"},(C.teams||[]).map(rid=>el("button",{type:"button","aria-pressed":String(pl[me]===rid),disabled:S.voteBusy||S.canWrite===false,onclick:()=>castPledge(rid)},owner(rid)))),
+      el("span",{class:"muted",style:"font-size:12.5px"},"Tap again to take it back. You can change your pledge until it locks.")):
+    !S.uid&&!lock?el("button",{class:"linkbtn",style:"justify-self:start",onclick:()=>window.vfSignIn&&window.vfSignIn()},"Council member? Sign in to pledge ›"):null)}
+async function castPledge(rid){
+  const p=PO();if(!p||!S.uid||S.voteBusy||councilLocked())return;const me=acctRid(S.uid);if(!councilMembers().some(m=>m.rid===me))return;
+  const k=String(p.season),i=S.votes.findIndex(d=>d.id===S.uid),prev=i>=0?S.votes[i]:null;
+  const cur=prev&&prev.council&&prev.council[k],council=cur===rid?{}:{[k]:rid};
+  const picks=prev?.picks||{},gotw=prev?.gotw||{},doc={id:S.uid,uid:S.uid,picks,gotw,council};
+  S.votes=i>=0?S.votes.map((d,j)=>j===i?doc:d):[...S.votes,doc];S.voteBusy=true;render();
+  try{await S.db.doc("votes/"+S.uid).set({uid:S.uid,picks,gotw,council})}
+  catch(e){S.votes=prev?S.votes.map(d=>d.id===S.uid?prev:d):S.votes.filter(d=>d.id!==S.uid);if(e&&e.code==="unauthenticated"&&window.vfSignIn)window.vfSignIn("Your sign-in ran out. Sign in again to pledge.")}
+  finally{S.voteBusy=false;render()}}
+function thrTapes(){
+  const p=PO();if(!p||!p.tape)return[];const B=S.thb.data,cur=B?Math.max(B.leg,B.start):+Object.keys(p.tape)[0];
+  const wk=Object.keys(p.tape).map(Number).filter(w=>w<=cur).sort((a,b)=>b-a)[0];if(!wk)return[];const T=p.tape[wk];
+  const row=(m,va,vb)=>[el("span",{class:"l"},va),el("span",{class:"m"},m),el("span",{class:"r"},vb)];
+  return [el("div",{class:"thr-h",style:"margin-top:6px"},el("h2",{},"Tale of the tape"),el("span",{class:"label"},(T.label||"Week "+wk))),
+    el("div",{class:"thr-tapes"},(T.games||[]).map(g=>el("article",{class:"tot"},
+      el("div",{class:"tot-h"},el("b",{},g.name),el("span",{class:"rv-tag",style:"background:var(--powder)"},"Tale of the tape")),
+      g.stakes?el("span",{class:"tot-stake"},g.stakes):null,
+      el("div",{class:"tot-g"},...row("",el("span",{class:"tot-row-h"},owner(g.a)),el("span",{class:"tot-row-h"},owner(g.b))),...(g.rows||[]).flatMap(r=>row(r[0],r[1],r[2]))),
+      g.why?el("p",{class:"prose"},rich(g.why)):null)),
+      T.bye?el("div",{class:"thr-bye"},el("span",{class:"label"},"Watching from the throne room"),el("b",{},owner(T.bye.rid)+" · first-round bye"),el("p",{},rich(T.bye.text))):null)]}
+function throneHome(){
+  const p=PO();if(!p)return[];const B=S.thb.data;const live=B&&(B.bracket||[]).some(m=>thrStatus(B,m).st==="live");
+  return [el("section",{class:"thr",id:"throne"},
+    el("div",{class:"thr-h"},el("div",{},el("span",{class:"label"},p.kicker||"The playoffs"),el("h2",{},p.title||"The Battle for the Throne")),live?el("span",{class:"thr-live"},el("i",{"aria-hidden":"true"}),"Live from Sleeper"):el("span",{class:"label"},"Live bracket")),
+    thrBracket(),
+    el("p",{class:"thr-note"},"Scores update live from Sleeper during games. Seeds follow the regular season: wins, then points for. In the semifinals the top seed plays the lowest seed left."),
+    councilCard(),
+    ...thrTapes())]}
+
 /* ---------- views ---------- */
 const V={};
 V.home=()=>{
@@ -885,7 +1026,8 @@ V.home=()=>{
   const pd=edFor("pred",L.season,cw),P=L.settings.playoffTeams;
   return [
     ...breakingRoll(),
-    playoffRace(),
+    ...throneHome(),
+    PO()?null:playoffRace(),
     newsBox(),
     inviteCard(),
     el("div",{class:"head"},el("div",{},S.pub.odds&&S.pub.odds.week===cw&&S.pub.odds.lines?el("span",{class:"label"},"Villains Sportsbook"):null,el("h2",{},"Week "+cw+" matchups")),(()=>{const bx=S.pub["box-"+L.season+"-"+cw];return bx&&bx.live&&!bx.final?el("button",{class:"live-lab linkbtn",onclick:()=>openBox(L.season,cw,null)},el("i",{"aria-hidden":"true"}),"Live scores ›"):el("span",{class:"label"},S.pub.odds&&S.pub.odds.week===cw?(linesClosed()?"Lines closed at Sunday kickoff":"Lines update every morning"):"Seed · record")})()),
@@ -978,6 +1120,7 @@ function futures(){const O=S.pub.odds;if(!O||O.season!==S.league.season||!O.cham
     el("div",{class:"futs"},tbl("Championship odds","Who lifts the trophy",O.champ),tbl("Toilet bowl odds","Biggest loser of "+S.league.season,O.toilet)),
     el("p",{class:"muted",style:"margin:0;font-size:12.5px"},"Odds are made up for fun from 20,000 simulated seasons. No real money changes hands. Probably.")]}
 V.bracket=()=>{
+  if(PO())return [el("div",{class:"head"},el("h2",{},"Playoff bracket"),viewToggle()),el("span",{class:"swipe"},"Swipe for later rounds →"),thrBracket(),el("p",{class:"thr-note"},"Live from Sleeper. Seeds follow the regular season: wins, then points for.")];
   const st=standings(),seed=i=>st[i-1],ps=S.league.settings.playoffStart,O=S.pub.odds;
   const PR=S.pub.playoffrace,prs=PR&&PR.season===S.league.season&&PR.after===S.league.lastScoredWeek?Object.fromEntries((PR.status||[]).map(x=>[x.rid,x])):null;
   const chance=t=>{const x=prs&&prs[t.rid];if(x)return x.s==="out"?0:x.s==="alive"?Math.round((x.p||0)*100):100;return O&&O.playoffs&&O.playoffs[t.rid]!=null?Math.round(O.playoffs[t.rid]*100):null};
@@ -1592,9 +1735,9 @@ async function castGotw(g){
   const k=vKey(),key=gKey(g),i=S.votes.findIndex(d=>d.id===S.uid),prev=i>=0?S.votes[i]:null;
   const gotw={...(prev?.gotw||{})};if(gotw[k]===key)delete gotw[k];else gotw[k]=key;
   for(const old of Object.keys(gotw).filter(x=>!x.startsWith(S.league.season+"-")))delete gotw[old];
-  const picks=prev?.picks||{},doc={id:S.uid,uid:S.uid,picks,gotw};
+  const picks=prev?.picks||{},doc={id:S.uid,uid:S.uid,picks,gotw,council:prev?.council};
   S.votes=i>=0?S.votes.map((d,j)=>j===i?doc:d):[...S.votes,doc];S.voteBusy=true;render();
-  try{await S.db.doc("votes/"+S.uid).set({uid:S.uid,picks,gotw})}
+  try{await S.db.doc("votes/"+S.uid).set({uid:S.uid,picks,gotw,council:prev?.council})}
   catch(e){S.votes=prev?S.votes.map(d=>d.id===S.uid?prev:d):S.votes.filter(d=>d.id!==S.uid);if(e&&e.code==="unauthenticated"&&window.vfSignIn)window.vfSignIn("Your sign-in ran out. Sign in again to vote.");else if(e&&e.code==="invalid_argument")S.canWrite=false}
   finally{S.voteBusy=false;render()}
 }
@@ -1616,9 +1759,9 @@ async function castVote(g,rid){
   const picks={...(prev?.picks||{})},wk={...(picks[k]||{})};
   if(wk[key]===rid)delete wk[key];else wk[key]=rid;picks[k]=wk;
   for(const old of Object.keys(picks).filter(x=>!x.startsWith(S.league.season+"-")))delete picks[old];
-  const gotw=prev?.gotw||{},doc={id:S.uid,uid:S.uid,picks,gotw};
+  const gotw=prev?.gotw||{},doc={id:S.uid,uid:S.uid,picks,gotw,council:prev?.council};
   S.votes=i>=0?S.votes.map((d,j)=>j===i?doc:d):[...S.votes,doc];S.voteBusy=true;render();
-  try{await S.db.doc("votes/"+S.uid).set({uid:S.uid,picks,gotw})}
+  try{await S.db.doc("votes/"+S.uid).set({uid:S.uid,picks,gotw,council:prev?.council})}
   catch(e){S.votes=prev?S.votes.map(d=>d.id===S.uid?prev:d):S.votes.filter(d=>d.id!==S.uid);if(e&&e.code==="unauthenticated"&&window.vfSignIn)window.vfSignIn("Your sign-in ran out. Sign in again to vote.");else if(e&&e.code==="invalid_argument")S.canWrite=false}
   finally{S.voteBusy=false;render()}
 }
@@ -1874,7 +2017,8 @@ function render(){
   $("#mast-week").textContent="2026 season · Week "+S.league.currentWeek;
   const RV=S.pub.rivalry,rvOn=!!(RV&&RV.week===S.league.currentWeek&&RV.season===S.league.season);
   document.documentElement.classList.toggle("rivalry",rvOn);
-  const rb=$("#rv-banner");if(rb){rb.hidden=!rvOn;if(rvOn)rb.replaceChildren("Rivalry Week",el("span",{},RV.tagline||("Week "+RV.week+" · every game is personal")))}
+  const po=!rvOn&&PO();document.documentElement.classList.toggle("throne",!!po);if(po&&!S.thb.data&&!S.thb.busy&&!S.thb.err)loadBracket();
+  const rb=$("#rv-banner");if(rb){rb.hidden=!rvOn&&!po;if(rvOn)rb.replaceChildren("Rivalry Week",el("span",{},RV.tagline||("Week "+RV.week+" · every game is personal")));else if(po)rb.replaceChildren(po.title||"The Battle for the Throne",el("span",{},po.tagline||"Three weeks. One throne."))}
   $("#foot").textContent="Scores from Sleeper, updated "+S.league.updated+". Stories by Oscar Wilde, the league’s AI editor.";
   const G=grpOf(S.tab),sub=G[2].length>1?el("div",{class:"seg tv-seg",role:"group","aria-label":G[1]},G[2].map(k=>el("button",{"aria-pressed":String(k===S.tab),onclick:()=>go(k)},SUBLAB[k]||k))):null;
   v.replaceChildren(el("section",{role:"tabpanel","aria-labelledby":"tab-"+G[0]},sub,V[S.tab]()),S.roster?rosterSheet():"");document.body.style.overflow=S.roster?"hidden":"";

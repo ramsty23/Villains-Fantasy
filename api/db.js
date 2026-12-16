@@ -9,6 +9,8 @@ const ADMIN = process.env.ADMIN_KEY || "";
 const COLLECTIONS = ["votes", "talk"];
 const EXTRA = ["jordan", "ryan"];
 const GUESTS_PER_DAY = 6; // new guest sign-ins allowed per internet connection per day
+// 2026 playoff council: eliminated teams (roster ids) pledge their house to one playoff team.
+const COUNCIL = { season: "2026", members: [1, 7, 8, 10, 11], teams: [2, 3, 4, 5, 6, 9, 12], lock: Date.parse("2026-12-18T01:15:00Z") };
 
 async function redis(...cmd) {
   const r = await fetch(URL_, {
@@ -123,6 +125,19 @@ module.exports = async (req, res) => {
           const [s, w] = String(wk).split("-").map(Number);
           if ((s > 2026 || (s === 2026 && w >= 9)) && String(key).split("-").map(Number).includes(+own[1])) delete data.gotw[wk];
         }
+      }
+      // The playoff council: only eliminated managers pledge a house to a playoff team, and pledges lock at Round 1's first kickoff.
+      if (col === "votes") {
+        const prevRaw = await redis("HGET", "vf:col:votes", acct);
+        let prevDoc = {}; try { prevDoc = prevRaw ? JSON.parse(prevRaw) : {}; } catch (e) {}
+        const member = own && COUNCIL.members.includes(+own[1]);
+        if (!member || Date.now() >= COUNCIL.lock) {
+          if (prevDoc.council) data.council = prevDoc.council; else delete data.council;
+        } else if (data.council != null) {
+          const pick = data.council && data.council[COUNCIL.season];
+          if (pick != null && !COUNCIL.teams.includes(+pick)) data.council = prevDoc.council || {};
+          else data.council = pick == null ? {} : { [COUNCIL.season]: +pick };
+        } else if (prevDoc.council) data.council = prevDoc.council;
       }
       const json = JSON.stringify(data);
       if (json.length > 30000) return fail(res, 413, "quota_exceeded", "That's too much to save at once.");
