@@ -13,9 +13,10 @@
   async function getPub() {
     var r = await fetch("/pub.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("pub");
-    PUB = await r.json();
-    try { await mergeExtra(PUB); } catch (e) {} /* hand-made content that lives only on Vercel */
-    try { await mergeLive(PUB); } catch (e) {} /* live scores are a bonus; never block the page on them */
+    var p = await r.json(); /* PUB is only set once everything is merged, so the page never draws old content */
+    try { await mergeExtra(p); } catch (e) {} /* hand-made content that lives only on Vercel */
+    try { await mergeLive(p); } catch (e) {} /* live scores are a bonus; never block the page on them */
+    PUB = p;
     return PUB;
   }
 
